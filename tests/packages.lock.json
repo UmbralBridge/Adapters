@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "Wasmtime": {
+        "type": "Transitive",
+        "resolved": "50.0.1",
+        "contentHash": "YLMAwzmjCkpsA2dPzO91tcG12PTO2tt6eQw1pcMwMTujHpcn2RlPmvF8id++5V+3gI/qTkI/aWPnrwaeaXCyhA=="
+      },
+      "umbralbridge.adapterhost": {
+        "type": "Project",
+        "dependencies": {
+          "UmbralBridge.AdapterSdk": "[1.0.0, )",
+          "Wasmtime": "[50.0.1, )"
+        }
+      },
+      "umbralbridge.adaptersdk": {
+        "type": "Project"
+      }
+    }
+  }
+}

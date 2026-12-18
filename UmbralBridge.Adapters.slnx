@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Host/">
+    <Project Path="src/Host/UmbralBridge.AdapterHost.csproj" />
+  </Folder>
+  <Folder Name="/src/Sdk/">
+    <Project Path="src/Sdk/UmbralBridge.AdapterSdk.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AdapterTests.csproj" />
+  </Folder>
+</Solution>
