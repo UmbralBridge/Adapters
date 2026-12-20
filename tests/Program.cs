@@ -79,4 +79,23 @@ foreach (var json in new[] { """{"action":"play","action":"pause"}""", """{"acti
     catch (System.Text.Json.JsonException) { Check("strict JSON", true); }
 }
 Check("fresh process after failures", (await AdapterClient.InvokeAsync(original)).Session == request.Session);
+
+
+var vlcDir = Path.Combine(AppContext.BaseDirectory, "vlc");
+var vlc = new Package(Protocol.Decode<Manifest>(File.ReadAllBytes(Path.Combine(vlcDir, "manifest.json"))),
+    Module.ConvertText(File.ReadAllText(Path.Combine(vlcDir, "vlc.wat"))));
+var vlcGrant = new Grant(Protocol.Fingerprint(vlc), ["observe", "play", "pause"]);
+foreach (var (state, operation) in new[] { ("playing", "pause"), ("paused", "play"), ("stopped", ""), ("unknown", "") })
+{
+    var observation = request with { State = state };
+    var frame = await AdapterClient.InvokeAsync(new(vlc, vlcGrant, observation));
+    Check("VLC " + state, frame.Capabilities.SequenceEqual(operation == "" ? ["observe"] : new[] { "observe", operation }));
+    if (operation != "")
+    {
+        var intent = observation with { Command = new(operation) };
+        Check("VLC " + operation, (await AdapterClient.InvokeAsync(new(vlc, vlcGrant, intent))).Command == intent.Command);
+    }
+}
+Console.WriteLine("VLC digest " + vlcGrant.Digest);
+if (args is ["--export-vlc", var path]) File.WriteAllBytes(path, Protocol.Encode(vlc));
 Console.WriteLine($"{passed} checks passed");

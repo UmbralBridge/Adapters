@@ -12,6 +12,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Include="../vlc/*" Link="vlc/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../examples/*" Link="examples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

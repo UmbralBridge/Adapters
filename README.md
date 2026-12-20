@@ -1,6 +1,6 @@
 # UmbralBridge Adapters
 
-Experimental SDK and isolated media adapter prototype for the Windows desktop companion. This branch is for development. No installation, discovery or player control is enabled in Companion.
+SDK and isolated WebAssembly host for the WinUI 3 client. Run `./Build-Bundle.ps1` to verify the SDK and export the Windows x64 build inputs to `tests/obj/adapter-bundle-v1`. The versioned VLC JSON is also exported separately under `tests/obj`. Only distribute reviewed builds.
 
 ## Build and test
 
@@ -19,6 +19,16 @@ The test executable returns a nonzero exit code on failure. It compiles the [sam
 * [SDK](src/Sdk) provides .NET contracts, strict JSON validation and a client for a trusted host installed next to the calling executable. It has no dependency on Wasmtime.
 * [AdapterHost](src/Host) runs one WebAssembly module per invocation with Wasmtime. No native adapter DLLs, WASI or host imports are accepted. The worker itself is a normal user process. The WebAssembly runtime enforces the module boundary.
 * [Protocol v1](PROTOCOL.md) covers a single session and declarative capabilities. A module can report state or acknowledge an intent. Only trusted Companion code may ultimately act on a player.
+
+## VLC preview
+
+The [VLC module](vlc/vlc.wat) uses the canonical v1 request to return observe and the single applicable play or pause operation. The module receives no URL, password or title. Companion owns the trusted local HTTP transport, checks the process and playlist item, and confirms the resulting player state. The example assumes canonical SDK serialization. Use a JSON parser for more complex modules.
+
+Run the tests with an optional output path to produce the JSON package and print its digest:
+
+    dotnet run --project tests -c Release -- --export-vlc tests/obj/vlc.json
+
+Choose an existing parent directory. The companion build script supplies its own destination. Inspect the module and manifest before trusting a new digest.
 
 ## Scope before release
 

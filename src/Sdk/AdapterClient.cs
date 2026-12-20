@@ -29,10 +29,12 @@ public static class AdapterClient
         Protocol.Authorize(snapshot.Package, snapshot.Grant, snapshot.Request);
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
         deadline.CancelAfter(TimeSpan.FromSeconds(3));
-        var info = new ProcessStartInfo(Path.Combine(AppContext.BaseDirectory,
+        var folder = Path.Combine(AppContext.BaseDirectory, "Worker");
+        if (!Directory.Exists(folder)) folder = AppContext.BaseDirectory;
+        var info = new ProcessStartInfo(Path.Combine(folder,
             OperatingSystem.IsWindows() ? "UmbralBridge.AdapterHost.exe" : "UmbralBridge.AdapterHost"))
         {
-            UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = AppContext.BaseDirectory,
+            UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = folder,
             RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true
         };
         info.Environment.Clear();
